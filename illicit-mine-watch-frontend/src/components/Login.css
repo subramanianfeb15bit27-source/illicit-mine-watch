@@ -1,0 +1,116 @@
+/* --- LOGIN PAGE-LEVEL CONTAINER --- */
+.login-background {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+    
+    /* Ensure sizing rules are in place for the image set in JSX */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* --- TOP LEFT BRANDING --- */
+.brand-title {
+    position: absolute;
+    top: 30px;
+    left: 50px;
+    color: #d38c56; /* Copper/orange color to match template */
+    font-family: "Georgia", "Times New Roman", serif; /* Elegant serif font */
+    font-size: 36px;
+    font-weight: normal;
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8); /* Helps it pop against the bright sunset */
+}
+
+/* --- THE MAIN LOGIN PANEL (Transparent Glass Effect) --- */
+.login-container {
+    background-color: rgba(45, 45, 45, 0.45); /* 45% transparency */
+    padding: 40px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2); /* A faint light border adds the glass effect */
+}
+
+/* --- HEADINGS AND TEXT --- */
+.login-container h2 {
+    color: white;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #e67e22; /* Template matching orange for emphasis */
+    font-size: 12px;
+    margin-bottom: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* --- FORM LAYOUT AND INPUTS --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select {
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.1); /* Subtle input background */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Slightly brighter border */
+    border-radius: 5px;
+    color: white;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6); /* Visible placeholder text */
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #e67e22; /* Use the template accent color on focus */
+}
+
+option {
+    background-color: #333; /* For readability in select lists */
+}
+
+/* --- BUTTONS --- */
+.login-btn {
+    background-color: #e67e22; /* Matches template 1 button color */
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background-color: #d35400; /* Darker orange on hover */
+}
+
+.forgot-btn {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.forgot-btn:hover {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.7);
+}

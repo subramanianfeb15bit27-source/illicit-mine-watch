@@ -1,0 +1,702 @@
+/* ========================================= */
+/* 1. BASE LAYOUT & BACKGROUND               */
+/* ========================================= */
+.dashboard-container {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* ========================================= */
+/* 2. TOP NAVIGATION BAR                     */
+/* ========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+}
+
+.nav-brand {
+    color: #d38c56;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 28px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav-links li:hover {
+    color: #d38c56;
+}
+
+.logout-btn {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* ========================================= */
+/* 3. HERO SECTION (CINEMATIC HEADER)        */
+/* ========================================= */
+.hero-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20% 100px 20%;
+}
+
+.hero-title {
+    color: #d38c56;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #e0e0e0;
+    margin-bottom: 50px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+}
+
+/* ========================================= */
+/* 4. STATIC DECORATIVE BADGES               */
+/* ========================================= */
+.decorative-badges {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.badge {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon {
+    font-size: 24px;
+}
+
+/* ========================================= */
+/* 5. ENGINE HEADER & BACK BUTTON            */
+/* ========================================= */
+.engine-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid #d38c56;
+    color: #d38c56;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #d38c56;
+    color: white;
+    box-shadow: 0 0 12px rgba(211, 140, 86, 0.6);
+}
+
+/* ========================================= */
+/* 6. VISUAL CHANGE DETECTION ENGINE         */
+/* ========================================= */
+.engine-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    background: rgba(20, 20, 20, 0.25); 
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.upload-zones {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 45%;
+    height: 250px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-box:hover {
+    border-color: #d38c56;
+    background: rgba(211, 140, 86, 0.1);
+}
+
+.upload-box input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========================================= */
+/* 7. ANALYSIS TEXT AREA                     */
+/* ========================================= */
+.analysis-textarea {
+    width: 80%; 
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 25px; 
+    resize: vertical; 
+    line-height: 1.5;
+    transition: all 0.3s;
+}
+
+.analysis-textarea:focus {
+    outline: none;
+    border-color: #d38c56; 
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.analysis-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ========================================= */
+/* 8. BUTTONS                                */
+/* ========================================= */
+.analyze-btn {
+    background: #d38c56;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.analyze-btn:hover {
+    background: #e67e22;
+}
+
+.pdf-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 10px 20px;
+    margin-top: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.pdf-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* ========================================= */
+/* 9. AI RESULTS PANEL                       */
+/* ========================================= */
+.results-panel {
+    width: 100%;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    border-left: 4px solid #e74c3c;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.results-panel h3 {
+    color: #e74c3c;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.contact-link {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.contact-link a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* ========================================= */
+/* 10. REPORTS PANEL (PDF GRID)              */
+/* ========================================= */
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.report-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 25px 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.report-card:hover {
+    border-color: #d38c56;
+    background: rgba(211, 140, 86, 0.1);
+    transform: translateY(-5px);
+}
+
+.report-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.report-title {
+    color: #d38c56;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.report-date {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.download-btn {
+    background: transparent;
+    border: 1px solid #d38c56;
+    color: #d38c56;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    width: 100%;
+}
+
+.download-btn:hover {
+    background: #d38c56;
+    color: white;
+}
+
+.email-btn {
+    background: transparent;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.email-btn:hover {
+    background: #e74c3c;
+    color: white;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+}
+
+/* ========================================= */
+/* 11. ROLE & IDENTITY PANEL                 */
+/* ========================================= */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.profile-name {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 10px;
+    font-family: "Georgia", "Times New Roman", serif;
+}
+
+.profile-badge {
+    background: rgba(211, 140, 86, 0.2);
+    color: #d38c56;
+    border: 1px solid #d38c56;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.permissions-matrix {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+}
+
+.permission-column {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.permission-column h4 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.permission-column.allow h4 {
+    color: #2ecc71; 
+}
+
+.permission-column.deny h4 {
+    color: #e74c3c; 
+}
+
+.permission-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.permission-column li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.4;
+}
+
+.permission-column li:last-child {
+    border-bottom: none;
+}
+
+.permission-column.allow li::before {
+    content: "✓ ";
+    color: #2ecc71;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.permission-column.deny li::before {
+    content: "✕ ";
+    color: #e74c3c;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* ========================================= */
+/* 12. CONTACT DIRECTORY PANEL               */
+/* ========================================= */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.contact-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 25px 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.contact-card:hover {
+    border-color: #d38c56;
+    background: rgba(211, 140, 86, 0.1);
+    transform: translateY(-5px);
+}
+
+.contact-avatar {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.contact-name {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.contact-role {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.contact-detail {
+    color: #ccc;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ========================================= */
+/* 13. HELP & FAQ ACCORDION                  */
+/* ========================================= */
+.faq-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.faq-item {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item.active {
+    border-color: #d38c56;
+    background: rgba(211, 140, 86, 0.1);
+}
+
+.faq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+.faq-header:hover {
+    color: #d38c56;
+}
+
+.faq-category {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d38c56;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.faq-icon {
+    font-size: 18px;
+    color: #d38c56;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-content {
+    padding: 0 20px 20px 20px;
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 10px;
+    padding-top: 20px;
+}
+
+/* ========================================= */
+/* 14. MODEL INFO & TELEMETRY DASHBOARD      */
+/* ========================================= */
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: rgba(211, 140, 86, 0.05);
+    border: 1px solid rgba(211, 140, 86, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #d38c56;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+.tech-breakdown {
+    display: flex;
+    gap: 25px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.architecture-box {
+    flex: 1; /* Allows it to expand cleanly across the available space */
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: left;
+}
+
+.limitations-warning {
+    width: 100%;
+    background: rgba(231, 76, 60, 0.05);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #e74c3c;
+    text-align: left;
+}
+
+.delete-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b !important; /* Darker red on hover */
+}
